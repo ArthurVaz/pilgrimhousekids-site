@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pilgrim House Kids</title>
-<meta name="description" content="Calm Bible stories for children four to eight, in English and Brazilian Portuguese. No ads, no accounts, works offline.">
+<meta name="description" content="Calm Bible stories for children from four years old, in English and Brazilian Portuguese. No ads, no accounts, works offline.">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#F7F1E3">
+<meta name="theme-color" content="#2B2119" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pilgrim House Kids">
 <meta property="og:title" content="Pilgrim House Kids">
-<meta property="og:description" content="Calm Bible stories for children four to eight, in English and Brazilian Portuguese. No ads, no accounts, works offline.">
+<meta property="og:description" content="Calm Bible stories for children from four years old, in English and Brazilian Portuguese. No ads, no accounts, works offline.">
 <meta property="og:url" content="https://pilgrimhousekids.com/">
 <meta property="og:image" content="https://pilgrimhousekids.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -46,25 +47,28 @@
   --rule:#E0D3B6; --rule-soft:#EADFC8;
   --brass:#B37F26; --teal:#1F6F6B; --terracotta:#C25A2A;
   --jade:#3E8F62; --umber:#7A4A22; --denim:#2B4C8C;
-  --link:#2B4C8C;
+  --link:#2B4C8C; --gilt:#8A5B14;
+  --cta:#1F6F6B; --cta-ink:#FFF8E8;
   --display:Fraunces,"Iowan Old Style",Georgia,serif;
   --body:"Alegreya Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
   --wide:60rem; --measure:36rem;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#1B1510; --paper-2:#221A13; --surface:#271E16;
-  --ink:#F2E7D4; --ink-soft:#BCA98C; --ink-faint:#93826A;
-  --rule:#46372A; --rule-soft:#382C21;
+  --paper:#2B2119; --paper-2:#33281E; --surface:#3B2E23;
+  --ink:#F4EADA; --ink-soft:#CDBB9C; --ink-faint:#A3917A;
+  --rule:#57442F; --rule-soft:#47372A;
   --brass:#DCA857; --teal:#58A6A0; --terracotta:#E08A58;
-  --jade:#6FBE8F; --umber:#C08B4E; --denim:#8FAECB; --link:#9BBBD8;
+  --jade:#6FBE8F; --umber:#C08B4E; --denim:#8FAECB; --link:#9BBBD8; --gilt:#E2B565;
+  --cta:#5FADA6; --cta-ink:#14100B;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --paper:#1B1510; --paper-2:#221A13; --surface:#271E16;
-  --ink:#F2E7D4; --ink-soft:#BCA98C; --ink-faint:#93826A;
-  --rule:#46372A; --rule-soft:#382C21;
+  --paper:#2B2119; --paper-2:#33281E; --surface:#3B2E23;
+  --ink:#F4EADA; --ink-soft:#CDBB9C; --ink-faint:#A3917A;
+  --rule:#57442F; --rule-soft:#47372A;
   --brass:#DCA857; --teal:#58A6A0; --terracotta:#E08A58;
-  --jade:#6FBE8F; --umber:#C08B4E; --denim:#8FAECB; --link:#9BBBD8;
+  --jade:#6FBE8F; --umber:#C08B4E; --denim:#8FAECB; --link:#9BBBD8; --gilt:#E2B565;
+  --cta:#5FADA6; --cta-ink:#14100B;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -76,59 +80,98 @@ img{height:auto}
 
 /* ---------- the bar at the top ---------- */
 .topbar{background:var(--surface);border-bottom:1px solid var(--rule)}
-.topbar-in{max-width:var(--wide);margin:0 auto;padding:.7rem 1.5rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.imprint{display:flex;align-items:center;gap:.6rem;color:var(--ink-soft);
+.topbar-in{max-width:var(--wide);margin:0 auto;padding:.55rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
+.imprint{display:flex;align-items:center;gap:.6rem;min-height:2.5rem;color:var(--ink-soft);
   font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
   text-decoration:none}
 .imprint:hover{color:var(--ink)}
 .bar-right{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
 .bar-links{display:flex;gap:1rem;font-size:.78rem;font-weight:700;
   letter-spacing:.09em;text-transform:uppercase}
-.bar-links a{color:var(--ink-soft);text-decoration:none}
+.bar-links a{display:flex;align-items:center;min-height:2.5rem;color:var(--ink-soft);text-decoration:none}
 .bar-links a:hover{color:var(--link);text-decoration:underline}
 .langswitch{display:flex;gap:1px;background:var(--rule);border:1px solid var(--rule);
   border-radius:3px;overflow:hidden}
-.langswitch button{appearance:none;border:0;margin:0;padding:.3rem .72rem;
+.langswitch button{appearance:none;border:0;margin:0;padding:.3rem .8rem;min-height:2.25rem;
   background:var(--surface);color:var(--ink-soft);font-family:var(--body);
   font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
 .langswitch button[aria-pressed="true"]{background:var(--teal);color:#FFF8E8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .langswitch button[aria-pressed="true"]{color:#14100B}}
+/* The smallest phones: keep the links and the language switch on one row. */
+@media (max-width:379.98px){
+  .topbar-in{padding-inline:1rem}
+  .bar-right,.bar-links{gap:.75rem}
+  .bar-links,.langswitch button{letter-spacing:.06em}
+  .langswitch button{padding-inline:.55rem}
+}
+
+/* ---------- the button that matters ---------- */
+.cta{display:inline-flex;align-items:center;gap:.55rem;min-height:3rem;
+  padding:.7rem 1.35rem;border-radius:999px;background:var(--cta);color:var(--cta-ink);
+  font-weight:700;font-size:1.03rem;line-height:1.2;text-decoration:none;
+  box-shadow:0 1px 0 rgba(0,0,0,.10),0 6px 18px rgba(30,20,10,.16)}
+.cta:hover{filter:brightness(1.08)}
+.cta span{font-size:1.1em;line-height:1}
 
 /* ---------- hero ---------- */
-.hero{position:relative;display:grid;align-items:end;overflow:hidden;
-  min-height:min(74vh,580px);isolation:isolate}
+/* Phones: the picture on top, the words and the button underneath it on
+   a plain ground, so the button is in the first screen and the title
+   never crosses the Pilgrim. Wider: the words sit over the picture. */
+.hero{position:relative;isolation:isolate;background:var(--surface)}
+.hero-stage{position:relative;overflow:hidden;aspect-ratio:16/10}
 .hero-art{position:absolute;inset:0;z-index:0;
   background:url(img/hero-800.webp) center 62% / cover no-repeat}
 @media (min-width:820px){.hero-art{background-image:url(img/hero.webp)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;
-  background:linear-gradient(to top,rgba(38,26,16,.80),rgba(38,26,16,.30) 52%,rgba(38,26,16,.06))}
+.hero-figure{display:block;position:absolute;z-index:2;bottom:0;right:.9rem;
+  height:94%;aspect-ratio:2/3;line-height:0;
+  filter:drop-shadow(0 10px 26px rgba(26,16,8,.45))}
+.hero-figure img{display:block;width:100%;height:100%}
 .hero-inner{position:relative;z-index:3;width:100%;max-width:var(--wide);
-  margin:0 auto;padding:3rem 1.5rem 2.4rem}
-.eyebrow{margin:0 0 .7rem;color:#F2D79B;font-size:.76rem;font-weight:700;
+  margin:0 auto;padding:1.35rem 1.5rem 1.7rem;
+  --h-ink:var(--ink); --h-gold:var(--gilt); --h-soft:var(--ink-soft);
+  --h-eyebrow:var(--teal); --h-link:var(--link)}
+.eyebrow{margin:0 0 .55rem;color:var(--h-eyebrow);font-size:.76rem;font-weight:700;
   letter-spacing:.17em;text-transform:uppercase}
 .hero h1{margin:0;font-family:var(--display);
   font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 120;font-weight:500;
-  font-size:clamp(2.5rem,7.6vw,4.4rem);line-height:1.02;letter-spacing:-.02em;
-  color:#FFF8E8;text-wrap:balance;text-shadow:0 2px 24px rgba(28,18,10,.55)}
-.hero .slogan{margin:.5rem 0 0;font-family:var(--display);font-style:italic;
+  font-size:clamp(2.4rem,7.6vw,4.4rem);line-height:1.02;letter-spacing:-.02em;
+  color:var(--h-ink);text-wrap:balance}
+.hero .slogan{margin:.45rem 0 0;font-family:var(--display);font-style:italic;
   font-variation-settings:"SOFT" 70,"WONK" 1,"opsz" 36;
-  font-size:clamp(1.05rem,2.6vw,1.4rem);color:#F2D79B}
-.hero-lead{margin:1.1rem 0 0;max-width:30rem;color:#F6EBD8;font-size:1.08rem}
-.hero-figure{position:absolute;z-index:2;bottom:0;
-  right:max(1.2rem,calc(50% - var(--wide)/2 + .5rem));
-  width:min(24vw,270px);line-height:0;
-  filter:drop-shadow(0 10px 26px rgba(26,16,8,.45))}
-.hero-figure img{display:block;width:100%}
-@media (max-width:760px){
-  .hero{min-height:min(76vh,560px)}
-  .hero-figure{width:132px;right:.9rem}
-  .hero-inner{padding-bottom:2rem}
-  .hero-lead{max-width:22rem;font-size:1rem}
+  font-size:clamp(1.08rem,2.6vw,1.4rem);color:var(--h-gold)}
+.hero-lead{margin:.8rem 0 0;max-width:30rem;color:var(--h-ink);font-size:1.05rem}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.3rem;margin-top:1.15rem}
+.hero-actions .quiet-link{color:var(--h-link);font-weight:700;font-size:.95rem}
+.hero-meta{margin:.95rem 0 0;color:var(--h-soft);font-size:.9rem}
+@media (min-width:760px){
+  .hero{display:grid;align-items:end;min-height:min(76vh,600px);background:none}
+  .hero-stage{position:absolute;inset:0;aspect-ratio:auto}
+  .hero-stage::after{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to right,rgba(38,26,16,.5),rgba(38,26,16,0) 62%),
+      linear-gradient(to top,rgba(38,26,16,.86),rgba(38,26,16,.42) 55%,rgba(38,26,16,.08))}
+  .hero-figure{height:auto;aspect-ratio:auto;
+    right:max(1.2rem,calc(50% - var(--wide)/2 + .5rem));width:min(24vw,270px)}
+  .hero-figure img{height:auto}
+  .hero-inner{padding:3rem 1.5rem 2.6rem;
+    --h-ink:#FFF8E8; --h-gold:#F2D79B; --h-soft:#EADCC2;
+    --h-eyebrow:#F2D79B; --h-link:#FFF3DC}
+  .hero-copy{max-width:min(36rem,calc(100% - min(24vw,270px) - 2rem))}
+  .hero h1{text-shadow:0 2px 24px rgba(28,18,10,.55)}
+  .hero-lead,.hero-meta{text-shadow:0 1px 10px rgba(28,18,10,.5)}
 }
+
+/* ---------- the four promises, straight under the hero ---------- */
+.trustbar{background:var(--paper-2);border-bottom:1px solid var(--rule-soft);padding:.8rem 1.5rem}
+.trust{list-style:none;margin:0 auto;padding:0;max-width:var(--wide);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.5rem;
+  color:var(--ink-soft);font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.trust li{display:flex;align-items:center;gap:.5rem}
+.trust li::before{content:"";flex:none;width:.4rem;height:.4rem;border-radius:50%;background:var(--brass)}
 
 /* ---------- bands ---------- */
 .band{padding:3.2rem 1.5rem}
-.band>*{max-width:var(--wide);margin-left:auto;margin-right:auto}
+.wrap{max-width:var(--wide);margin:0 auto}
 .band h2{font-family:var(--display);
   font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 40;font-weight:600;
   font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.18;margin:0 0 .5rem;
@@ -142,41 +185,69 @@ img{height:auto}
 .shelf{background:var(--paper-2)}
 .comic{background:var(--surface);border-block:1px solid var(--rule-soft)}
 .quiet{background:var(--paper-2)}
-.closing{text-align:center;padding-bottom:4rem}
+@media (max-width:759.98px){.band{padding:2.6rem 1.5rem}}
 
 /* ---------- what's inside ---------- */
-.cards{list-style:none;margin:2rem auto 0;padding:0;display:grid;gap:1.1rem;
-  grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.card{background:var(--surface);border:1px solid var(--rule-soft);border-radius:14px;
-  border-top:4px solid var(--brass);padding:1.2rem 1.25rem 1.35rem;min-width:0}
-.card.teal{border-top-color:var(--teal)}
-.card.jade{border-top-color:var(--jade)}
-.card.terracotta{border-top-color:var(--terracotta)}
-.card.umber{border-top-color:var(--umber)}
-.card img{width:64px;height:64px;object-fit:contain;border-radius:10px;display:block;
-  margin-bottom:.6rem}
-.card h3{margin:0 0 .3rem;font-family:var(--display);
-  font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 24;font-weight:600;font-size:1.06rem}
-.card p{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+.badge{display:block;width:3.5rem;height:auto}
+.features{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;
+  justify-content:center;gap:1rem}
+.feature{flex:1 1 100%;display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:.95rem;
+  align-items:start;background:var(--surface);border:1px solid var(--rule-soft);border-radius:14px;
+  border-top:3px solid var(--brass);padding:1rem 1.1rem 1.1rem}
+.feature.teal{border-top-color:var(--teal)}
+.feature.jade{border-top-color:var(--jade)}
+.feature.terracotta{border-top-color:var(--terracotta)}
+.feature.umber{border-top-color:var(--umber)}
+.feature h3{margin:.15rem 0 .25rem;font-family:var(--display);
+  font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 24;font-weight:600;font-size:1.06rem;line-height:1.3}
+.feature p{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+@media (min-width:600px){
+  .feature{flex:0 1 calc((100% - 1rem)/2);display:block;padding:1.2rem 1.25rem 1.35rem}
+  .feature .badge{margin-bottom:.7rem}
+}
+@media (min-width:880px){.feature{flex-basis:calc((100% - 2rem)/3)}}
 
 /* ---------- the covers ---------- */
-.covers{list-style:none;margin:0 auto;padding:0;display:grid;gap:1.1rem;
-  grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}
+.covers{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:600px){.covers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:880px){.covers{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}}
 .covers li{min-width:0;text-align:center}
 .covers img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;
   border:1px solid var(--rule);box-shadow:0 2px 10px rgba(50,35,20,.10);display:block}
-.covers span{display:block;margin-top:.5rem;font-size:.86rem;color:var(--ink-soft);
+.covers span{display:block;margin-top:.5rem;font-size:.9rem;color:var(--ink-soft);
   line-height:1.3;text-wrap:balance}
+/* On a phone the shelf shows six and offers the rest. Without scripting
+   the class is never added, so every cover simply shows. */
+@media (max-width:599.98px){.covers.folded li:nth-child(n+7){display:none}}
+.more-btn{display:flex;align-items:center;justify-content:center;min-height:2.75rem;
+  margin:1.4rem auto 0;padding:.55rem 1.3rem;border:1px solid var(--rule);border-radius:999px;
+  background:var(--surface);color:var(--ink);font:700 .95rem/1.2 var(--body);cursor:pointer}
+.more-btn:hover{border-color:var(--brass)}
+@media (min-width:600px){.more-btn{display:none}}
 
-/* ---------- comic ---------- */
-.comic-grid{display:grid;gap:1.8rem;align-items:center;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-.comic-grid p{color:var(--ink-soft);max-width:30rem}
-.comic-grid img{width:100%;border-radius:14px;border:1px solid var(--rule);
-  box-shadow:0 3px 16px rgba(50,35,20,.14)}
-@media (max-width:760px){.comic-grid{grid-template-columns:1fr}}
+/* ---------- comics ---------- */
+.comic-grid{display:grid;gap:1.4rem;align-items:center}
+.comic-grid .reader{width:10.5rem;margin:0 auto;display:block}
+.comic-grid .lede-s{color:var(--ink-soft);max-width:34rem}
+.books{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:1.1rem}
+.books li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;align-items:start}
+.books img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;
+  border:1px solid var(--rule);box-shadow:0 2px 10px rgba(50,35,20,.12);display:block}
+.books h3{margin:0 0 .2rem;font-family:var(--display);
+  font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 24;font-weight:600;font-size:1.06rem;line-height:1.3}
+.books .which{display:block;margin-bottom:.1rem;color:var(--ink-soft);font-family:var(--body);
+  font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.books p{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+@media (min-width:760px){
+  .comic-grid{grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2.6rem}
+  .comic-grid .reader{width:100%}
+  .books li{grid-template-columns:7rem minmax(0,1fr)}
+}
 
 /* ---------- the ledger of absences ---------- */
+.sec-head{display:flex;align-items:center;gap:.9rem;margin-bottom:.5rem}
+.sec-head h2{margin:0}
 .ledger{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);
   max-width:var(--measure)}
 .ledger li{display:grid;grid-template-columns:1.4rem 1fr;gap:.7rem;align-items:baseline;
@@ -184,54 +255,32 @@ img{height:auto}
 .ledger li::before{content:"\2014";color:var(--terracotta);font-weight:700}
 .more{margin-top:1.4rem;font-weight:700}
 
-/* ---------- closing ---------- */
-.closing .lamp{width:74px;height:auto;margin:0 auto .6rem;display:block}
+/* ---------- where to get it, and the close ---------- */
+.closing{text-align:center;padding-bottom:3rem}
 .closing p{max-width:var(--measure);margin-left:auto;margin-right:auto;color:var(--ink-soft)}
+.get{display:grid;justify-items:center;gap:.4rem;margin:0 auto 2.6rem;max-width:46rem;
+  background:var(--surface);border:1px solid var(--rule-soft);border-radius:18px;
+  padding:1.6rem 1.4rem 1.8rem}
+.get .welcome{width:8.5rem}
+.get h2{margin-top:.4rem}
+.get p{margin-bottom:.4rem}
+.get .cta{margin:.7rem 0 .9rem}
+.get .fine{font-size:.95rem}
+@media (min-width:760px){
+  .get{grid-template-columns:minmax(0,1fr) 12.5rem;justify-items:start;align-items:end;
+    text-align:left;gap:0 1.5rem;padding:2.2rem 2.2rem 0 2.6rem;overflow:hidden}
+  .get-copy{padding-bottom:2.2rem}
+  .get p{margin-left:0}
+  .get .welcome{grid-column:2;grid-row:1;width:100%;align-self:end;margin-bottom:-.4rem}
+}
 .closing .mail{font-size:1.1rem;font-weight:700;margin-top:1.3rem}
-.closing .mail a{color:var(--brass)}
-.imprint-foot{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--rule);
-  font-size:.8rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint)}
+.closing .mail a{color:var(--gilt)}
+.countryside{display:block;width:100%;max-width:40rem;margin:2.6rem auto 0}
+.imprint-foot{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--rule);
+  font-size:.8rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-soft)}
 .closing .slogan-foot{font-family:var(--display);font-style:italic;
-  font-variation-settings:"SOFT" 70,"WONK" 1,"opsz" 24;color:var(--ink-faint);margin:0}
+  font-variation-settings:"SOFT" 70,"WONK" 1,"opsz" 24;color:var(--ink-soft);margin:0 auto}
 
-/* ---------- the reading pages (support, and the policy's wrapper) ---------- */
-.page{max-width:46rem;margin:0 auto;padding:0 1.5rem 5rem}
-.page h1{font-family:var(--display);
-  font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 100;font-weight:500;
-  font-size:clamp(2.2rem,6.5vw,3.1rem);line-height:1.06;letter-spacing:-.015em;
-  margin:2.6rem 0 0;text-wrap:balance}
-.page .subtitle{font-family:var(--display);font-style:italic;
-  font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 30;
-  font-size:1.14rem;color:var(--brass);margin:.45rem 0 0}
-.page .opening{margin:2.2rem 0 0;padding:2rem 0;border-top:3px solid var(--brass);
-  border-bottom:1px solid var(--rule)}
-.page .lede{font-family:var(--display);
-  font-variation-settings:"SOFT" 70,"WONK" 1,"opsz" 80;font-weight:400;
-  font-size:clamp(1.3rem,4vw,1.75rem);line-height:1.3;margin:0;
-  max-width:var(--measure);text-wrap:balance}
-.page .detail{margin:1.3rem 0 0;color:var(--ink-soft);max-width:var(--measure)}
-.page section{padding:2.3rem 0 0}
-.page section>*:not(h2){max-width:var(--measure)}
-.page h2{display:flex;align-items:baseline;gap:.8rem;font-family:var(--display);
-  font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 24;font-weight:600;
-  font-size:1.26rem;line-height:1.3;margin:0 0 .85rem;text-wrap:balance}
-.page h2 .num{flex:none;min-width:1.5rem;font-family:var(--body);font-size:.78rem;
-  font-weight:700;letter-spacing:.08em;color:var(--brass);font-variant-numeric:tabular-nums}
-.page h3{font-family:var(--display);
-  font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 24;font-weight:600;
-  font-size:1.02rem;margin:1.5rem 0 .25rem;max-width:var(--measure)}
-.page p{margin:0 0 1.05rem;max-width:var(--measure)}
-.page .plain{list-style:none;margin:0 0 1.05rem;padding:0;max-width:var(--measure)}
-.page .plain li{position:relative;padding:.16rem 0 .16rem 1.15rem}
-.page .plain li::before{content:"\00b7";position:absolute;left:0;top:.16rem;
-  color:var(--jade);font-weight:700;font-size:1.2rem;line-height:1.5}
-.page .colophon{margin:3rem 0 0;padding:1.6rem 0 0;border-top:3px solid var(--brass);
-  color:var(--ink-soft);font-size:.95rem;max-width:var(--measure)}
-.page .colophon .name{font-family:var(--display);
-  font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 24;font-size:1.06rem;
-  color:var(--ink);display:block;margin-bottom:.2rem}
-.page .colophon .slogan{margin-top:1.3rem;color:var(--ink-faint);font-family:var(--display);
-  font-style:italic;font-variation-settings:"SOFT" 70,"WONK" 1,"opsz" 24;font-size:1rem}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 <header class="topbar"><div class="topbar-in"><a class="imprint" href="./"><svg width="18" height="24" viewBox="0 0 18 24" fill="none" aria-hidden="true">
@@ -244,58 +293,74 @@ img{height:auto}
 <main id="doc-en" lang="en">
 
   <section class="hero">
-    <div class="hero-art" role="img" aria-label="A clay path winding through green hills to a little cottage"></div>
-    <div class="hero-inner">
+    <div class="hero-stage">
+      <div class="hero-art" role="img" aria-label="A clay path winding through green hills to a little cottage"></div>
+      <picture class="hero-figure">
+        <source srcset="img/pilgrim.webp" type="image/webp">
+        <img src="img/pilgrim.png" width="560" height="840" alt="" decoding="async">
+      </picture>
+    </div>
+    <div class="hero-inner"><div class="hero-copy">
       <p class="eyebrow">Now on the App Store</p>
       <h1>Pilgrim House&nbsp;Kids</h1>
       <p class="slogan">Little Stories. Eternal Truth.</p>
       <p class="hero-lead">Bible stories for small children, told calmly.</p>
-    </div>
-    <picture class="hero-figure">
-      <source srcset="img/pilgrim.webp" type="image/webp">
-      <img src="img/pilgrim.png" width="560" height="840" alt="" decoding="async">
-    </picture>
+      <div class="hero-actions">
+        <a class="cta" href="https://apps.apple.com/app/pilgrim-house-kids/id6820544832">Download on the App Store <span aria-hidden="true">&rarr;</span></a>
+        <a class="quiet-link" href="#inside-en">See what&rsquo;s inside</a>
+      </div>
+      <p class="hero-meta">For ages 4 and up &middot; iPad and iPhone &middot; English and Portuguese</p>
+    </div></div>
   </section>
+
+  <div class="trustbar">
+    <ul class="trust">
+      <li>No ads</li>
+      <li>No accounts</li>
+      <li>Works offline</li>
+      <li>One purchase, no subscription</li>
+    </ul>
+  </div>
 
   <section class="band intro">
-    <p class="big">Stories read aloud at bedtime, pages to read together, a comic, and quiet games that ask a child to look and think rather than to hurry. In English and Brazilian Portuguese, for roughly four to eight years old.</p>
+    <p class="big">Stories read aloud at bedtime, pages to read together, comics, and quiet games that ask a child to look and think rather than to hurry. In English and Brazilian Portuguese, for children from about four years old.</p>
   </section>
 
-  <section class="band">
+  <section class="band" id="inside-en"><div class="wrap">
     <h2>What's inside</h2>
-    <ul class="cards">
-      <li class="card teal">
-        <img src="img/cover-noah.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>Stories to listen to</h3>
-        <p>Read aloud, and written for the end of the day rather than the middle of it.</p>
+    <ul class="features">
+      <li class="feature teal">
+        <img class="badge" src="img/icon-listen.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>Stories to listen to</h3>
+        <p>Read aloud, and written for the end of the day rather than the middle of it.</p></div>
       </li>
-      <li class="card jade">
-        <img src="img/cover-samuel.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>Pages to read</h3>
-        <p>The same stories in large type, an illustration on every page, narrated for a child who cannot read yet.</p>
+      <li class="feature jade">
+        <img class="badge" src="img/icon-read.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>Pages to read</h3>
+        <p>The same stories in large type, an illustration on every page, narrated for a child who cannot read yet.</p></div>
       </li>
-      <li class="card terracotta">
-        <img src="img/comic-cover.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>Comics</h3>
-        <p>The night a King was born, and the day a boy&rsquo;s lunch fed a hillside. Twenty painted pages each, with the Pilgrim telling it.</p>
+      <li class="feature terracotta">
+        <img class="badge" src="img/icon-comics.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>Comics</h3>
+        <p>The night a King was born, and the day a boy&rsquo;s lunch fed a hillside. Twenty painted pages each, with the Pilgrim telling it.</p></div>
       </li>
-      <li class="card brass">
-        <img src="img/star.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>Games</h3>
-        <p>Matching, counting, sequencing, spelling. No timers, no scores, nothing to lose.</p>
+      <li class="feature brass">
+        <img class="badge" src="img/icon-games.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>Games</h3>
+        <p>Matching, counting, sequencing, spelling. No timers, no scores, nothing to lose.</p></div>
       </li>
-      <li class="card umber">
-        <img src="img/lantern.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>A Parents area</h3>
-        <p>Behind a gate a small child cannot pass: language, settings, and the privacy policy in full.</p>
+      <li class="feature umber">
+        <img class="badge" src="img/icon-parents-lantern.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>Parents' area</h3>
+        <p>Behind a grown-ups&rsquo; check: language, settings, and the privacy policy in full.</p></div>
       </li>
     </ul>
-  </section>
+  </div></section>
 
-  <section class="band shelf">
+  <section class="band shelf"><div class="wrap">
     <h2>Some of the stories</h2>
     <p class="note">Each one read aloud, with its own illustrations, in both languages. New stories arrive with every update.</p>
-    <ul class="covers">
+    <ul class="covers" id="covers-en">
       <li><img src="img/cover-noah.webp" alt="" width="230" height="230"
           loading="lazy" decoding="async"><span>Noah's Ark</span></li>
       <li><img src="img/cover-david.webp" alt="" width="230" height="230"
@@ -321,103 +386,133 @@ img{height:auto}
       <li><img src="img/cover-paul.webp" alt="" width="230" height="230"
           loading="lazy" decoding="async"><span>Paul and Silas in Prison</span></li>
     </ul>
-  </section>
+    <button type="button" class="more-btn" aria-controls="covers-en" aria-expanded="false"
+        data-more="Show more stories" data-less="Show fewer stories" hidden>Show more stories</button>
+  </div></section>
 
-  <section class="band comic">
-    <div class="comic-grid">
-      <div>
-        <h2>Stories from the Lantern</h2>
-        <p>An old man with a lantern, two children who want the story again, and the night a King was born in a room where the animals slept. Twenty pages, painted rather than drawn — and by the end one of the children has worked out what to do about the boy sitting on his own.</p>
-        <p>In the second, a boy hands over his lunch on a hillside and five thousand people eat. The same two children are listening, and the same one works out what to do about it — he gives half his sandwich to a friend who brought nothing.</p>
-      </div>
-      <img src="img/comic-panel.webp" alt="A page from the comic: the sky above the shepherds full of angels" width="900" height="600"
-           loading="lazy" decoding="async">
+  <section class="band comic"><div class="wrap comic-grid">
+    <img class="reader" src="img/pilgrim-reading.webp" alt="" width="713" height="864" loading="lazy" decoding="async">
+    <div>
+      <h2>Stories from the Lantern</h2>
+      <p class="lede-s">An old man with a lantern, and two children who always want the story again. Each book is twenty pages, painted rather than drawn.</p>
+      <ul class="books">
+        <li><img src="img/comic-cover.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          <div><h3><span class="which">Book One</span>The Night Jesus Was Born</h3>
+          <p>A King born in a room where the animals slept. By the end, one of the children has worked out what to do about the boy sitting on his own.</p></div></li>
+        <li><img src="img/comic-cover-2.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          <div><h3><span class="which">Book Two</span>The Boy Who Shared His Lunch</h3>
+          <p>A boy hands over his lunch on a hillside and five thousand people eat. The same child works out what to do about it, and gives half his sandwich to a friend who brought nothing.</p></div></li>
+      </ul>
     </div>
-  </section>
+  </div></section>
 
-  <section class="band quiet">
-    <h2>What it does not have</h2>
+  <section class="band quiet"><div class="wrap">
+    <div class="sec-head">
+      <img class="badge" src="img/icon-privacy.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+      <h2>What it does not have</h2>
+    </div>
     <p class="note">None of this is missing by accident. A children's app should not be built to pull a child back to it.</p>
     <ul class="ledger">
       <li>No advertising, and no promotion of anything to a child</li>
       <li>No accounts, no names, no email addresses, no birthdays</li>
-      <li>No chat, no comments, no links out, nothing another user can send</li>
+      <li>No chat, no comments, no links out where a child can reach them, nothing another user can send</li>
       <li>No streaks, no scores, no timers, no notifications</li>
-      <li>Nothing collected, and nothing that leaves the iPad — it all works in Airplane Mode</li>
+      <li>Nothing collected, and nothing that leaves the iPad or iPhone &mdash; it all works in Airplane Mode</li>
     </ul>
     <p class="more"><a href="privacy.html">Read the privacy policy &rarr;</a></p>
-  </section>
+  </div></section>
 
-  <section class="band closing">
-    <img class="lamp" src="img/lantern.webp" alt="" width="130" height="130" loading="lazy">
-    <h2>Where to get it</h2>
-    <p>Pilgrim House Kids is on the App Store, for iPad and iPhone.</p>
-    <p class="more"><a href="https://apps.apple.com/app/pilgrim-house-kids/id6820544832">Get it on the App Store &rarr;</a></p>
-    <p>One price, once. No subscription and nothing to cancel &mdash; and new stories, comics and games arrive in free updates.</p>
+  <section class="band closing"><div class="wrap">
+    <div class="get">
+      <img class="welcome" src="img/pilgrim-welcome.webp" alt="" width="708" height="895" loading="lazy" decoding="async">
+      <div class="get-copy">
+        <h2>Where to get it</h2>
+        <p>Pilgrim House Kids is on the App Store, for iPad and iPhone.</p>
+        <a class="cta" href="https://apps.apple.com/app/pilgrim-house-kids/id6820544832">Download on the App Store <span aria-hidden="true">&rarr;</span></a>
+        <p class="fine">One price, once. No subscription and nothing to cancel &mdash; and new stories, comics and games arrive in free updates.</p>
+      </div>
+    </div>
     <p>The bedtime stories are also a podcast on YouTube, in English and in Portuguese. Free to listen to, with nothing to install.</p>
     <p class="more"><a href="https://youtube.com/@pilgrimhousekids">Listen on YouTube &rarr;</a></p>
     <p>Questions, or a school or church that would like to use it — write to us. A person reads every message, in English or Portuguese.</p>
     <p class="mail"><a href="mailto:hello@pilgrimhousekids.com">hello@pilgrimhousekids.com</a></p>
+    <img class="countryside" src="img/countryside-footer.webp" alt="" width="1035" height="206" loading="lazy" decoding="async">
     <p class="imprint-foot">Pilgrim House Publishing &middot; Australia</p>
     <p class="slogan-foot">Little Stories. Eternal Truth.</p>
-  </section>
+  </div></section>
 
 </main>
 <main id="doc-pt" lang="pt-BR" hidden>
 
   <section class="hero">
-    <div class="hero-art" role="img" aria-label="A clay path winding through green hills to a little cottage"></div>
-    <div class="hero-inner">
+    <div class="hero-stage">
+      <div class="hero-art" role="img" aria-label="Um caminho de argila entre colinas verdes at&eacute; uma casinha"></div>
+      <picture class="hero-figure">
+        <source srcset="img/pilgrim.webp" type="image/webp">
+        <img src="img/pilgrim.png" width="560" height="840" alt="" decoding="async">
+      </picture>
+    </div>
+    <div class="hero-inner"><div class="hero-copy">
       <p class="eyebrow">J&aacute; na App Store</p>
       <h1>Pilgrim House&nbsp;Kids</h1>
       <p class="slogan">Pequenas Hist&oacute;rias. Verdades Eternas.</p>
       <p class="hero-lead">Hist&oacute;rias b&iacute;blicas para crian&ccedil;as pequenas, contadas com calma.</p>
-    </div>
-    <picture class="hero-figure">
-      <source srcset="img/pilgrim.webp" type="image/webp">
-      <img src="img/pilgrim.png" width="560" height="840" alt="" decoding="async">
-    </picture>
+      <div class="hero-actions">
+        <a class="cta" href="https://apps.apple.com/app/pilgrim-house-kids/id6820544832">Baixar na App Store <span aria-hidden="true">&rarr;</span></a>
+        <a class="quiet-link" href="#inside-pt">Conhe&ccedil;a o app</a>
+      </div>
+      <p class="hero-meta">A partir de 4 anos &middot; iPad e iPhone &middot; Portugu&ecirc;s e ingl&ecirc;s</p>
+    </div></div>
   </section>
+
+  <div class="trustbar">
+    <ul class="trust">
+      <li>Sem an&uacute;ncios</li>
+      <li>Sem cadastro</li>
+      <li>Funciona offline</li>
+      <li>Compra &uacute;nica, sem assinatura</li>
+    </ul>
+  </div>
 
   <section class="band intro">
-    <p class="big">Hist&oacute;rias narradas na hora de dormir, p&aacute;ginas para ler junto, uma hist&oacute;ria em quadrinhos e jogos tranquilos, que pedem para a crian&ccedil;a olhar e pensar em vez de correr. Em portugu&ecirc;s do Brasil e em ingl&ecirc;s, para mais ou menos quatro a oito anos.</p>
+    <p class="big">Hist&oacute;rias narradas na hora de dormir, p&aacute;ginas para ler junto, hist&oacute;rias em quadrinhos e jogos tranquilos, que pedem para a crian&ccedil;a olhar e pensar em vez de correr. Em portugu&ecirc;s do Brasil e em ingl&ecirc;s, para crian&ccedil;as a partir dos quatro anos.</p>
   </section>
 
-  <section class="band">
+  <section class="band" id="inside-pt"><div class="wrap">
     <h2>O que tem dentro</h2>
-    <ul class="cards">
-      <li class="card teal">
-        <img src="img/cover-noah.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>Hist&oacute;rias para ouvir</h3>
-        <p>Narradas e escritas para o fim do dia, n&atilde;o para o meio dele.</p>
+    <ul class="features">
+      <li class="feature teal">
+        <img class="badge" src="img/icon-listen.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>Hist&oacute;rias para ouvir</h3>
+        <p>Narradas e escritas para o fim do dia, n&atilde;o para o meio dele.</p></div>
       </li>
-      <li class="card jade">
-        <img src="img/cover-samuel.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>P&aacute;ginas para ler</h3>
-        <p>As mesmas hist&oacute;rias em letra grande, com ilustra&ccedil;&atilde;o em cada p&aacute;gina e narra&ccedil;&atilde;o para quem ainda n&atilde;o l&ecirc;.</p>
+      <li class="feature jade">
+        <img class="badge" src="img/icon-read.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>P&aacute;ginas para ler</h3>
+        <p>As mesmas hist&oacute;rias em letra grande, com ilustra&ccedil;&atilde;o em cada p&aacute;gina e narra&ccedil;&atilde;o para quem ainda n&atilde;o l&ecirc;.</p></div>
       </li>
-      <li class="card terracotta">
-        <img src="img/comic-cover.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>Hist&oacute;rias em quadrinhos</h3>
-        <p>A noite em que nasceu um Rei, e o dia em que o lanche de um menino alimentou uma colina. Vinte p&aacute;ginas pintadas cada uma, contadas pelo Peregrino.</p>
+      <li class="feature terracotta">
+        <img class="badge" src="img/icon-comics.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>Hist&oacute;rias em quadrinhos</h3>
+        <p>A noite em que nasceu um Rei, e o dia em que o lanche de um menino alimentou uma colina. Vinte p&aacute;ginas pintadas cada uma, contadas pelo Peregrino.</p></div>
       </li>
-      <li class="card brass">
-        <img src="img/star.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>Jogos</h3>
-        <p>Pares, contagem, sequ&ecirc;ncia, soletra&ccedil;&atilde;o. Sem cron&ocirc;metro, sem pontua&ccedil;&atilde;o, sem perder.</p>
+      <li class="feature brass">
+        <img class="badge" src="img/icon-games.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>Jogos</h3>
+        <p>Pares, contagem, sequ&ecirc;ncia, soletra&ccedil;&atilde;o. Sem cron&ocirc;metro, sem pontua&ccedil;&atilde;o, sem perder.</p></div>
       </li>
-      <li class="card umber">
-        <img src="img/lantern.webp" alt="" width="230" height="230" loading="lazy" decoding="async">
-        <h3>&Aacute;rea dos Pais</h3>
-        <p>Atr&aacute;s de uma verifica&ccedil;&atilde;o que crian&ccedil;a pequena n&atilde;o passa: idioma, ajustes e a pol&iacute;tica de privacidade inteira.</p>
+      <li class="feature umber">
+        <img class="badge" src="img/icon-parents-lantern.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+        <div><h3>&Aacute;rea dos Pais</h3>
+        <p>Atr&aacute;s de uma verifica&ccedil;&atilde;o para adultos: idioma, ajustes e a pol&iacute;tica de privacidade inteira.</p></div>
       </li>
     </ul>
-  </section>
+  </div></section>
 
-  <section class="band shelf">
+  <section class="band shelf"><div class="wrap">
     <h2>Algumas das hist&oacute;rias</h2>
     <p class="note">Cada uma narrada, com ilustra&ccedil;&otilde;es pr&oacute;prias, nos dois idiomas. Novas hist&oacute;rias chegam a cada atualiza&ccedil;&atilde;o.</p>
-    <ul class="covers">
+    <ul class="covers" id="covers-pt">
       <li><img src="img/cover-noah.webp" alt="" width="230" height="230"
           loading="lazy" decoding="async"><span>A Arca de No&eacute;</span></li>
       <li><img src="img/cover-david.webp" alt="" width="230" height="230"
@@ -443,46 +538,60 @@ img{height:auto}
       <li><img src="img/cover-paul.webp" alt="" width="230" height="230"
           loading="lazy" decoding="async"><span>Paulo e Silas na Pris&atilde;o</span></li>
     </ul>
-  </section>
+    <button type="button" class="more-btn" aria-controls="covers-pt" aria-expanded="false"
+        data-more="Mostrar mais hist&oacute;rias" data-less="Mostrar menos hist&oacute;rias" hidden>Mostrar mais hist&oacute;rias</button>
+  </div></section>
 
-  <section class="band comic">
-    <div class="comic-grid">
-      <div>
-        <h2>Hist&oacute;rias da Lanterna</h2>
-        <p>Um senhor com uma lanterna, duas crian&ccedil;as que querem ouvir a hist&oacute;ria de novo, e a noite em que nasceu um Rei num lugar onde dormiam os animais. Vinte p&aacute;ginas pintadas — e, no fim, uma das crian&ccedil;as descobre o que fazer com o menino que est&aacute; sozinho.</p>
-        <p>Na segunda, um menino entrega o seu lanche numa colina e cinco mil pessoas comem. As mesmas duas crian&ccedil;as est&atilde;o escutando — e a mesma delas descobre o que fazer: d&aacute; metade do lanche para um amigo que n&atilde;o trouxe nada.</p>
-      </div>
-      <img src="img/comic-panel.webp" alt="Uma p&aacute;gina da hist&oacute;ria: o c&eacute;u sobre os pastores cheio de anjos" width="900" height="600"
-           loading="lazy" decoding="async">
+  <section class="band comic"><div class="wrap comic-grid">
+    <img class="reader" src="img/pilgrim-reading.webp" alt="" width="713" height="864" loading="lazy" decoding="async">
+    <div>
+      <h2>Hist&oacute;rias da Lanterna</h2>
+      <p class="lede-s">Um senhor com uma lanterna, e duas crian&ccedil;as que sempre querem ouvir a hist&oacute;ria de novo. Cada livro tem vinte p&aacute;ginas, pintadas em vez de desenhadas.</p>
+      <ul class="books">
+        <li><img src="img/comic-cover.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          <div><h3><span class="which">Livro Um</span>A Noite em que Jesus Nasceu</h3>
+          <p>Um Rei que nasce num lugar onde dormiam os animais. No fim, uma das crian&ccedil;as descobre o que fazer com o menino que est&aacute; sozinho.</p></div></li>
+        <li><img src="img/comic-cover-2.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
+          <div><h3><span class="which">Livro Dois</span>O Menino que Repartiu o Lanche</h3>
+          <p>Um menino entrega o seu lanche numa colina e cinco mil pessoas comem. A mesma crian&ccedil;a descobre o que fazer: d&aacute; metade do lanche para um amigo que n&atilde;o trouxe nada.</p></div></li>
+      </ul>
     </div>
-  </section>
+  </div></section>
 
-  <section class="band quiet">
-    <h2>O que n&atilde;o tem</h2>
+  <section class="band quiet"><div class="wrap">
+    <div class="sec-head">
+      <img class="badge" src="img/icon-privacy.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
+      <h2>O que n&atilde;o tem</h2>
+    </div>
     <p class="note">Nada disso falta por acaso. Um app infantil n&atilde;o deveria ser feito para puxar a crian&ccedil;a de volta.</p>
     <ul class="ledger">
       <li>Sem publicidade, e sem divulgar nada para a crian&ccedil;a</li>
       <li>Sem cadastro, sem nome, sem e-mail, sem data de nascimento</li>
-      <li>Sem bate-papo, sem coment&aacute;rios, sem links para fora, nada que outro usu&aacute;rio envie</li>
+      <li>Sem bate-papo, sem coment&aacute;rios, sem links para fora ao alcance da crian&ccedil;a, nada que outro usu&aacute;rio envie</li>
       <li>Sem sequ&ecirc;ncias di&aacute;rias, sem pontua&ccedil;&atilde;o, sem cron&ocirc;metro, sem notifica&ccedil;&atilde;o</li>
-      <li>Nada coletado, e nada que saia do iPad &mdash; tudo funciona no Modo Avi&atilde;o</li>
+      <li>Nada coletado, e nada que saia do iPad ou do iPhone &mdash; tudo funciona no Modo Avi&atilde;o</li>
     </ul>
     <p class="more"><a href="privacy.html">Ler a pol&iacute;tica de privacidade &rarr;</a></p>
-  </section>
+  </div></section>
 
-  <section class="band closing">
-    <img class="lamp" src="img/lantern.webp" alt="" width="130" height="130" loading="lazy">
-    <h2>Onde baixar</h2>
-    <p>O Pilgrim House Kids j&aacute; est&aacute; na App Store, para iPad e iPhone.</p>
-    <p class="more"><a href="https://apps.apple.com/app/pilgrim-house-kids/id6820544832">Baixar na App Store &rarr;</a></p>
-    <p>Um pre&ccedil;o, uma vez s&oacute;. Sem assinatura e sem nada para cancelar &mdash; e hist&oacute;rias, gibis e jogos novos chegam nas atualiza&ccedil;&otilde;es, de gra&ccedil;a.</p>
+  <section class="band closing"><div class="wrap">
+    <div class="get">
+      <img class="welcome" src="img/pilgrim-welcome.webp" alt="" width="708" height="895" loading="lazy" decoding="async">
+      <div class="get-copy">
+        <h2>Onde baixar</h2>
+        <p>O Pilgrim House Kids j&aacute; est&aacute; na App Store, para iPad e iPhone.</p>
+        <a class="cta" href="https://apps.apple.com/app/pilgrim-house-kids/id6820544832">Baixar na App Store <span aria-hidden="true">&rarr;</span></a>
+        <p class="fine">Um pre&ccedil;o, uma vez s&oacute;. Sem assinatura e sem nada para cancelar &mdash; e hist&oacute;rias, gibis e jogos novos chegam nas atualiza&ccedil;&otilde;es, de gra&ccedil;a.</p>
+      </div>
+    </div>
     <p>As hist&oacute;rias para dormir tamb&eacute;m est&atilde;o em podcast no YouTube, em portugu&ecirc;s e em ingl&ecirc;s. De gra&ccedil;a, sem precisar instalar nada.</p>
     <p class="more"><a href="https://youtube.com/@pilgrimhousekids">Ouvir no YouTube &rarr;</a></p>
     <p>D&uacute;vidas, ou uma escola ou igreja que queira usar &mdash; escreva para a gente. Uma pessoa l&ecirc; cada mensagem, em portugu&ecirc;s ou ingl&ecirc;s.</p>
     <p class="mail"><a href="mailto:hello@pilgrimhousekids.com">hello@pilgrimhousekids.com</a></p>
+    <img class="countryside" src="img/countryside-footer.webp" alt="" width="1035" height="206" loading="lazy" decoding="async">
     <p class="imprint-foot">Pilgrim House Publishing &middot; Austr&aacute;lia</p>
     <p class="slogan-foot">Pequenas Hist&oacute;rias. Verdades Eternas.</p>
-  </section>
+  </div></section>
 
 </main>
 <script>
@@ -501,6 +610,21 @@ img{height:auto}
   if(s) apply(s);
   b.en.addEventListener('click',function(){apply('en')});
   b.pt.addEventListener('click',function(){apply('pt')});
+})();
+/* The story shelf: six covers on a phone, and a button for the rest. */
+(function(){
+  var btns=document.querySelectorAll('.more-btn');
+  Array.prototype.forEach.call(btns,function(btn){
+    var list=document.getElementById(btn.getAttribute('aria-controls'));
+    if(!list) return;
+    list.classList.add('folded'); btn.hidden=false;
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',open?'false':'true');
+      if(open) list.classList.add('folded'); else list.classList.remove('folded');
+      btn.textContent=btn.getAttribute(open?'data-more':'data-less');
+    });
+  });
 })();
 </script>
 
