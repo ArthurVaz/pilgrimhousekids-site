@@ -230,20 +230,22 @@ img{height:auto}
 .comic-grid{display:grid;gap:1.4rem;align-items:center}
 .comic-grid .reader{width:10.5rem;margin:0 auto;display:block}
 .comic-grid .lede-s{color:var(--ink-soft);max-width:34rem}
-.books{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:1.1rem}
-.books li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;align-items:start}
-.books img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;
+
+/* A sample of the books, never numbered: the app's order can change and
+   books can be added without this page going out of date. */
+.comics{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;
+  justify-content:center;gap:1.1rem .9rem}
+.comics li{flex:0 0 calc((100% - 1.8rem)/3);min-width:0;text-align:center}
+.comics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;
   border:1px solid var(--rule);box-shadow:0 2px 10px rgba(50,35,20,.12);display:block}
-.books h3{margin:0 0 .2rem;font-family:var(--display);
-  font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 24;font-weight:600;font-size:1.06rem;line-height:1.3}
-.books .which{display:block;margin-bottom:.1rem;color:var(--ink-soft);font-family:var(--body);
-  font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.books p{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+.comics span{display:block;margin-top:.45rem;font-size:.86rem;color:var(--ink-soft);
+  line-height:1.3;text-wrap:balance}
 @media (min-width:760px){
   .comic-grid{grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2.6rem}
   .comic-grid .reader{width:100%}
-  .books li{grid-template-columns:7rem minmax(0,1fr)}
+  .comics{justify-content:flex-start}
 }
+@media (min-width:1000px){.comics li{flex-basis:calc((100% - 3.6rem)/5)}}
 
 /* ---------- the ledger of absences ---------- */
 .sec-head{display:flex;align-items:center;gap:.9rem;margin-bottom:.5rem}
@@ -342,12 +344,12 @@ img{height:auto}
       <li class="feature terracotta">
         <img class="badge" src="img/icon-comics.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
         <div><h3>Comics</h3>
-        <p>The night a King was born, and the day a boy&rsquo;s lunch fed a hillside. Twenty painted pages each, with the Pilgrim telling it.</p></div>
+        <p>Painted comic books of Bible stories, told by the Pilgrim, each ending with a question to talk about together.</p></div>
       </li>
       <li class="feature brass">
         <img class="badge" src="img/icon-games.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
         <div><h3>Games</h3>
-        <p>Matching, counting, sequencing, spelling. No timers, no scores, nothing to lose.</p></div>
+        <p>Puzzles, matching, counting, sequencing, spelling. No timers, no scores, nothing to lose.</p></div>
       </li>
       <li class="feature umber">
         <img class="badge" src="img/icon-parents-lantern.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
@@ -359,7 +361,7 @@ img{height:auto}
 
   <section class="band shelf"><div class="wrap">
     <h2>Some of the stories</h2>
-    <p class="note">Each one read aloud, with its own illustrations, in both languages. New stories arrive with every update.</p>
+    <p class="note">Each one read aloud, with its own illustrations, in both languages. New stories arrive in free updates.</p>
     <ul class="covers" id="covers-en">
       <li><img src="img/cover-noah.webp" alt="" width="230" height="230"
           loading="lazy" decoding="async"><span>Noah's Ark</span></li>
@@ -394,14 +396,13 @@ img{height:auto}
     <img class="reader" src="img/pilgrim-reading.webp" alt="" width="713" height="864" loading="lazy" decoding="async">
     <div>
       <h2>Stories from the Lantern</h2>
-      <p class="lede-s">An old man with a lantern, and two children who always want the story again. Each book is twenty pages, painted rather than drawn.</p>
-      <ul class="books">
-        <li><img src="img/comic-cover.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
-          <div><h3><span class="which">Book One</span>The Night Jesus Was Born</h3>
-          <p>A King born in a room where the animals slept. By the end, one of the children has worked out what to do about the boy sitting on his own.</p></div></li>
-        <li><img src="img/comic-cover-2.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
-          <div><h3><span class="which">Book Two</span>The Boy Who Shared His Lunch</h3>
-          <p>A boy hands over his lunch on a hillside and five thousand people eat. The same child works out what to do about it, and gives half his sandwich to a friend who brought nothing.</p></div></li>
+      <p class="lede-s">An old man with a lantern, and two children who always want the story again. The books are painted rather than drawn, and new ones arrive in free updates.</p>
+      <ul class="comics">
+        <li><img src="img/comic-nativity.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>The Night Jesus Was Born</span></li>
+        <li><img src="img/comic-wise-men.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>The Star That Showed the Way</span></li>
+        <li><img src="img/comic-well.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>The Woman Who Ran to Tell</span></li>
+        <li><img src="img/comic-lunch.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>The Boy Who Shared His Lunch</span></li>
+        <li><img src="img/comic-zacchaeus.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>The Man Who Climbed a Tree</span></li>
       </ul>
     </div>
   </div></section>
@@ -494,12 +495,12 @@ img{height:auto}
       <li class="feature terracotta">
         <img class="badge" src="img/icon-comics.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
         <div><h3>Hist&oacute;rias em quadrinhos</h3>
-        <p>A noite em que nasceu um Rei, e o dia em que o lanche de um menino alimentou uma colina. Vinte p&aacute;ginas pintadas cada uma, contadas pelo Peregrino.</p></div>
+        <p>Gibis pintados com hist&oacute;rias da B&iacute;blia, contados pelo Peregrino, cada um terminando com uma pergunta para conversar juntos.</p></div>
       </li>
       <li class="feature brass">
         <img class="badge" src="img/icon-games.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
         <div><h3>Jogos</h3>
-        <p>Pares, contagem, sequ&ecirc;ncia, soletra&ccedil;&atilde;o. Sem cron&ocirc;metro, sem pontua&ccedil;&atilde;o, sem perder.</p></div>
+        <p>Quebra-cabe&ccedil;as, pares, contagem, sequ&ecirc;ncia, soletra&ccedil;&atilde;o. Sem cron&ocirc;metro, sem pontua&ccedil;&atilde;o, sem perder.</p></div>
       </li>
       <li class="feature umber">
         <img class="badge" src="img/icon-parents-lantern.webp" alt="" width="126" height="120" loading="lazy" decoding="async">
@@ -511,7 +512,7 @@ img{height:auto}
 
   <section class="band shelf"><div class="wrap">
     <h2>Algumas das hist&oacute;rias</h2>
-    <p class="note">Cada uma narrada, com ilustra&ccedil;&otilde;es pr&oacute;prias, nos dois idiomas. Novas hist&oacute;rias chegam a cada atualiza&ccedil;&atilde;o.</p>
+    <p class="note">Cada uma narrada, com ilustra&ccedil;&otilde;es pr&oacute;prias, nos dois idiomas. Novas hist&oacute;rias chegam nas atualiza&ccedil;&otilde;es, de gra&ccedil;a.</p>
     <ul class="covers" id="covers-pt">
       <li><img src="img/cover-noah.webp" alt="" width="230" height="230"
           loading="lazy" decoding="async"><span>A Arca de No&eacute;</span></li>
@@ -546,14 +547,13 @@ img{height:auto}
     <img class="reader" src="img/pilgrim-reading.webp" alt="" width="713" height="864" loading="lazy" decoding="async">
     <div>
       <h2>Hist&oacute;rias da Lanterna</h2>
-      <p class="lede-s">Um senhor com uma lanterna, e duas crian&ccedil;as que sempre querem ouvir a hist&oacute;ria de novo. Cada livro tem vinte p&aacute;ginas, pintadas em vez de desenhadas.</p>
-      <ul class="books">
-        <li><img src="img/comic-cover.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
-          <div><h3><span class="which">Livro Um</span>A Noite em que Jesus Nasceu</h3>
-          <p>Um Rei que nasce num lugar onde dormiam os animais. No fim, uma das crian&ccedil;as descobre o que fazer com o menino que est&aacute; sozinho.</p></div></li>
-        <li><img src="img/comic-cover-2.webp" alt="" width="560" height="560" loading="lazy" decoding="async">
-          <div><h3><span class="which">Livro Dois</span>O Menino que Repartiu o Lanche</h3>
-          <p>Um menino entrega o seu lanche numa colina e cinco mil pessoas comem. A mesma crian&ccedil;a descobre o que fazer: d&aacute; metade do lanche para um amigo que n&atilde;o trouxe nada.</p></div></li>
+      <p class="lede-s">Um senhor com uma lanterna, e duas crian&ccedil;as que sempre querem ouvir a hist&oacute;ria de novo. Os livros s&atilde;o pintados em vez de desenhados, e novos chegam nas atualiza&ccedil;&otilde;es, de gra&ccedil;a.</p>
+      <ul class="comics">
+        <li><img src="img/comic-nativity.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>A Noite em que Jesus Nasceu</span></li>
+        <li><img src="img/comic-wise-men.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>A Estrela que Mostrou o Caminho</span></li>
+        <li><img src="img/comic-well.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>A Mulher que Correu para Contar</span></li>
+        <li><img src="img/comic-lunch.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>O Menino que Repartiu o Lanche</span></li>
+        <li><img src="img/comic-zacchaeus.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>O Homem que Subiu na &Aacute;rvore</span></li>
       </ul>
     </div>
   </div></section>
